@@ -53,7 +53,7 @@
 			<plugin>
 				<groupId>de.cimt.talendcomp</groupId>
 				<artifactId>cimt-talendcomp-maven-plugin</artifactId>
-				<version>3.1</version>
+				<version>5.0</version>
 				<configuration>
 					<studioUserComponentFolder>${custom_component_folder}</studioUserComponentFolder>
 					<useTalendLibrariesMavenLocation>false</useTalendLibrariesMavenLocation>
@@ -61,7 +61,7 @@
 				<executions>
 					<execution>
 						<id>tPostgresqlConnectionPool</id>
-						<phase>package</phase>
+						<phase>install</phase>
 						<configuration>
 							<componentName>tPostgresqlConnectionPool</componentName>
 						</configuration>
@@ -71,7 +71,7 @@
 					</execution>
 					<execution>
 						<id>tMysqlConnectionPool</id>
-						<phase>package</phase>
+						<phase>install</phase>
 						<configuration>
 							<componentName>tMysqlConnectionPool</componentName>
 						</configuration>
@@ -81,7 +81,7 @@
 					</execution>
 					<execution>
 						<id>tOracleConnectionPool</id>
-						<phase>package</phase>
+						<phase>install</phase>
 						<configuration>
 							<componentName>tOracleConnectionPool</componentName>
 						</configuration>
@@ -91,7 +91,7 @@
 					</execution>
 					<execution>
 						<id>tDB2ConnectionPool</id>
-						<phase>package</phase>
+						<phase>install</phase>
 						<configuration>
 							<componentName>tDB2ConnectionPool</componentName>
 						</configuration>
