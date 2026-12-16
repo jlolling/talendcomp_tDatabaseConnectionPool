@@ -14,6 +14,7 @@
 	String host = ElementParameterParser.getValue(node, "__HOST__");
 	String port = ElementParameterParser.getValue(node, "__PORT__");
 	String database = ElementParameterParser.getValue(node, "__DATABASE__");
+	boolean useSid = "ORACLE_SID".equals(ElementParameterParser.getValue(node, "__CONNECTION_TYPE__"));
 	String dbschema = ElementParameterParser.getValue(node, "__SCHEMA_DB__");
 	String user = ElementParameterParser.getValue(node, "__USER__");
 	String password = ElementParameterParser.getValue(node, "__PASS__");
@@ -44,7 +45,6 @@
 	String creationComponent = ElementParameterParser.getValue(node, "__CONNECTION_POOL__");
 	boolean enableJMX = "true".equals(ElementParameterParser.getValue(node, "__ENABLE_JMX__"));
 	boolean autoCommit = "true".equals(ElementParameterParser.getValue(node, "__AUTO_COMMIT__"));
-	boolean reusePool = "true".equals(ElementParameterParser.getValue(node, "__REUSE_EXISTING_POOL__"));
     boolean log4jEnabled = "true".equals(org.talend.core.model.process.ElementParameterParser.getValue(node.getProcess(), "__LOG4J_ACTIVATE__")) && 
    							"JOBLET".equals(node.getComponent().getComponentType().toString()) == false;
 %>
@@ -161,7 +161,11 @@
 	}
 	if (dsAlreadyExists_<%=cid%> == false) {
   		de.cimt.talendcomp.connectionpool.BasicConnectionPool.info("Create new pool with alias: " + <%=alias%>);
-  		String connectionString_<%=cid%> = "jdbc:oracle://"+<%=host%>+":"+<%=port%>+"/"+<%=database%>;
+<%	if (useSid) { %>
+  		String connectionString_<%=cid%> = "jdbc:oracle:thin:@"+<%=host%>+":"+<%=port%>+":"+<%=database%>;
+<%	} else { %>
+  		String connectionString_<%=cid%> = "jdbc:oracle:thin:@//"+<%=host%>+":"+<%=port%>+"/"+<%=database%>;
+<%	} %>
   		de.cimt.talendcomp.connectionpool.BasicConnectionPool <%=cid%> = new de.cimt.talendcomp.connectionpool.BasicConnectionPool(connectionString_<%=cid%>, <%=user%>, <%=password%>);
   		<%=cid%>.loadDriver("oracle.jdbc.driver.OracleDriver");
   		<%=cid%>.setAdditionalProperties(<%=additional_param%>);
